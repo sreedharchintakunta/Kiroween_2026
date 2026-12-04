@@ -1,28 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-
+// The spiral column uses align-self:stretch (via CSS) so it matches
+// the paper height automatically. We just fill it with enough coils
+// to cover that height. overflow:hidden on .spiral-column clips any excess.
 export default function SpiralColumn() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [coilCount, setCoilCount] = useState(30);
-
-  useEffect(() => {
-    function recalc() {
-      if (ref.current) {
-        const h = ref.current.offsetHeight;
-        setCoilCount(Math.ceil(h / 32) + 2);
-      }
-    }
-    recalc();
-    window.addEventListener("resize", recalc);
-    return () => window.removeEventListener("resize", recalc);
-  }, []);
-
+  // 60 coils × 2rem = 120rem — more than any realistic content height.
+  // overflow:hidden on .spiral-column clips whatever doesn't fit.
+  const coils = Array.from({ length: 60 });
   return (
-    <div ref={ref} className="spiral-column self-stretch">
-      {Array.from({ length: coilCount }).map((_, i) => (
-        <div key={i} className="coil" />
-      ))}
+    <div className="spiral-column">
+      {coils.map((_, i) => <div key={i} className="coil" />)}
     </div>
   );
 }
